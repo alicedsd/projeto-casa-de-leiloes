@@ -16,6 +16,11 @@ public class ProdutosDAO {
 
         conn = new conectaDAO().connectDB();
 
+        if (conn == null) {
+            JOptionPane.showMessageDialog(null, "Erro ao cadastrar produto: sem conexao com o banco de dados.");
+            return;
+        }
+
         try {
             prep = conn.prepareStatement("INSERT INTO produtos (nome, valor, status) VALUES (?, ?, ?)");
             prep.setString(1, produto.getNome());
@@ -24,8 +29,9 @@ public class ProdutosDAO {
             prep.executeUpdate();
             prep.close();
             conn.close();
+            JOptionPane.showMessageDialog(null, "Produto cadastrado com sucesso!");
         } catch (Exception e) {
-            System.out.println("Erro ao cadastrar produto: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao cadastrar produto: " + e.getMessage());
         }
 
     }
